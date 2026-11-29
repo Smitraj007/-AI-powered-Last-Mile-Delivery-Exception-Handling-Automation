@@ -1,0 +1,33 @@
+[project]
+name = "last-mile-delivery-exception-handling"
+version = "0.1.0"
+description = "AI-powered multi-agent (LangGraph) system for last-mile delivery exception handling - notebook project"
+readme = "README.md"
+# The pinned versions below (numpy 2.0.2, pandas 2.2.2) only ship wheels up to Python 3.12
+requires-python = ">=3.12,<3.13"
+
+# Versions mirror the `!pip install` cell of Project_3_Full_CODE.ipynb
+dependencies = [
+    "langchain==1.2.10",
+    "langchain-openai==1.1.10",
+    "langgraph==1.0.8",
+    "langsmith==0.7.3",
+    "langchain-community==0.4.1",
+    "langchain-huggingface==1.2.0",
+    "langchain-chroma",
+    "langchain-text-splitters",
+    "openai==2.21.0",
+    "pandas==2.2.2",
+    "numpy==2.0.2",
+    "scikit-learn==1.6.1",
+    "sentence-transformers==5.2.3",
+    "pydantic==2.12.3",
+    "pypdf",
+    # Jupyter kernel so VS Code / Jupyter can run the notebook in this environment
+    "ipykernel",
+    "ipython",
+]
+
+[tool.uv]
+# This is a notebook project, not an installable package
+package = false
