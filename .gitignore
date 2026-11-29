@@ -1,0 +1,15 @@
+# Secrets - never commit real API keys
+config.json
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Notebook backups and generated artifacts
+*.backup.ipynb
+workflow.png
