@@ -62,24 +62,25 @@ Evaluated on 10 shipments against hand-labelled ground truth:
 | Metric | Result |
 | --- | --- |
 | Task Completion Rate (classification + resolution + tone all correct) | **100%** (10/10) |
-| Escalation Accuracy (noise excluded) | **87.5%** (7/8) |
+| Escalation Accuracy (noise excluded) | **100%** (8/8) |
 | Tool Call Accuracy | **100%** (10/10) |
-| Reasoning Trajectory Coherence (LLM-as-a-Judge, 1–5) | **4.7 / 5** |
-| Avg. Latency per Shipment | **8.34 s** (~10.4 s per exception, < 0.01 s for noise) |
+| Reasoning Trajectory Coherence (LLM-as-a-Judge, 1–5) | **4.8 / 5** |
+| Avg. Latency per Shipment | **6.66 s** (~8.3 s per exception, ~0.01 s for noise) |
 
 | Shipment | Scenario | Outcome |
 | --- | --- | --- |
 | SHP-001 / SHP-010 | Delivered / routine depot scan | Filtered as noise in < 0.01 s, no LLM calls |
 | SHP-002 | VIP, 2nd attempt, duplicate scan, locker full | RESCHEDULE, FORMAL, escalated (VIP rule) |
-| SHP-003 | Address not found, Standard customer | RESCHEDULE, CASUAL — *escalated unnecessarily after Critic revision loop (the one miss)* |
+| SHP-003 | Address not found, Standard customer | RESCHEDULE, CASUAL, not escalated — asks the customer to confirm the address |
 | SHP-004 | Damaged fragile package, VIP | REPLACE, FORMAL, escalated |
 | SHP-005 | 3rd failed attempt, locker full | REROUTE_TO_LOCKER, CASUAL, escalated (3rd-attempt rule) |
 | SHP-006 | Refused delivery | RETURN_TO_SENDER, CASUAL, not escalated |
 | SHP-007 | Perishable, 5-hour weather delay, VIP | REPLACE, FORMAL, escalated (perishable > 4 h) |
-| SHP-008 | Standard customer with 6 exceptions in 90 days | RESCHEDULE, CASUAL, escalated by the Critic (discretionary) |
+| SHP-008 | Standard customer with 6 exceptions in 90 days | RESCHEDULE, CASUAL, escalated (exception-history rule) |
 | SHP-009 | Leaking perishable, Premium | REPLACE, FORMAL, escalated (damaged perishable) |
 
-Full conclusions, business recommendations and future scope are at the end of the notebook / HTML report.
+Per-test-case observations follow each test case, and full conclusions, business recommendations and future scope
+are at the end of the notebook / HTML report.
 
 ## Project structure
 

@@ -1,0 +1,76 @@
+Description
+Business Context
+In last-mile logistics, roughly 10% of all shipments encounter delivery exceptions - failed attempts, address mismatches, damaged packages, refused deliveries, and weather delays. Each failed delivery costs in direct reattempt expenses, while the downstream impact is far steeper: consumers stop shopping with a retailer after just 2–3 failed deliveries, and supply chain disruptions cost companies millions per year.
+
+Despite these costs, most organizations still handle exception triage and resolution manually. Operations staff read through status logs and messy driver notes, cross-reference customer profiles and internal playbooks, decide on a resolution action, and draft customer notifications - all under time pressure. Teams rely on support tickets, tribal knowledge, and rigid rule engines that cannot handle the nuanced, multi-factor judgment calls that real exceptions demand. A VIP customer with a perishable package and a broken gate code on a second attempt requires a fundamentally different resolution than a standard customer's first failed attempt on a non-perishable item - but manual processes treat them with the same slow, inconsistent workflow.
+
+Key KPIs affected include:
+
+Exception resolution time (constrained by manual triage throughput)
+Escalation accuracy (missed or unnecessary supervisor escalations)
+Customer communication quality and personalization
+Cost per exception (reattempt costs, spoilage write-offs, unnecessary truck rolls)
+Customer retention and lifetime value
+If unaddressed, logistics providers face rising exception-handling costs, inconsistent service quality, preventable customer churn, and loss of competitive ground to players who are already investing in AI-powered exception detection and response automation.
+
+By applying an AI-powered multi-agent system that ingests delivery logs, cross-references customer profiles and locker availability, retrieves resolution policy from an operational playbook, and generates validated decisions with personalized customer communications, logistics providers can automate the full exception-handling pipeline from detection through resolution, with built-in quality validation and supervisor escalation where policy requires it.
+
+
+Objective
+The objective is to build a POC of an AI-powered multi-agent delivery exception handling system for the last-mile delivery operations of a mid-sized retailer that:
+
+uses the operator's available data to process exceptions end to end,
+ingests raw delivery status logs, including noisy, duplicated, and multi-row shipment events, and correctly identifies actionable exceptions versus routine operational noise,
+decides the appropriate resolution action by reasoning over playbook rules, customer context, package constraints, and locker eligibility, while respecting operational policies around perishable handling, fragile thresholds, and locker capacity.
+escalates to a human supervisor when policy requires it and avoids unnecessary escalations that waste supervisor capacity,
+generates personalized customer notifications with tone, channel, and content calibrated to customer tier and exception severity, and
+produces auditable decisions with step-by-step rationale, critical validation traces, and system evaluation metrics across five dimensions: task completion rate, escalation accuracy, tool call accuracy, reasoning trajectory coherence, and end-to-end latency.
+The end goal is to demonstrate measurable accuracy and consistency on curated exception scenarios sufficient to justify scaling the approach to real-time operations with live delivery feeds, broader exception taxonomies, and multi-region deployment.
+
+Data Description
+
+SQLite Database (customers.db): Contains customers (profiles) and lockers (network configuration) tables.
+CSV Files: Contains raw event data (delivery_logs.csv) and evaluation targets (ground_truth.csv).
+PDF Document: Unstructured internal manual (exception_resolution_playbook.pdf) used for RAG (Retrieval-Augmented Generation).
+Submission Guidelines
+Kindly go through the instructions below before attempting the project.
+
+The project submission should be a single Python notebook in HTML (.html) format.
+If Jupyter Notebook is used, the Python notebook can be exported as an HTML file from the File menu.
+If Google Colab (it is preferable) is used, the Python notebook must first be downloaded as a .ipynb file from Colab. Then, it can be converted and exported as an HTML file using this link.
+Any assignment found copied/plagiarized from any source will not be evaluated and awarded zero marks.
+Please ensure timely submission as any submission post-deadline will either not be accepted for evaluation or attract penalties.
+Important Points to Note
+Thoroughly read the problem statement and project rubric before starting to work on the project.
+Apply the concepts and techniques you have learned in the previous weeks and summarise your insights at the end.
+Please run the code from start to end sequentially,add the observations and insights as applicable, and then submit the file in the mentioned format.
+Before submitting the file, please make sure that all the sections mentioned in the rubric have been covered and the code outputs are clearly visible in your submission.
+If the code in the submission is correct but not executed, 50% of the marks will be deducted from the corresponding rubric section.
+Kindly connect with the Program Manager in case of any confusion.
+
+Power Ahead!
+Rubric
+Criteria
+Data Loading and Model Initialization: load the SQLite database, load the CSV files, ingest the PDF for RAG, and set up the LLM.
+Points
+5
+Criteria
+Defining Tools: define tools and set up RAG for the AI agent, including reading customer data from the database, reading locker data from the database, reading delivery logs, and setting up a vector database to retrieve playbook excerpts via RAG. The set of tools may be modified as required, as long as they provide the relevant information needed by the multi-agent system to pass the test cases.
+Points
+9
+Criteria
+Defining the Multi-Agent System Architecture: define the multi-agent architecture, define the multi-agent, define sub-agents, define prompts for all agents and sub-agents, define routing, and define escalation logic. The set of sub-agents, nodes, and workflow architecture may be modified as required, as long as they provide the relevant information needed by the multi-agent system to pass the test cases.
+Points
+17
+Criteria
+Test Cases Execution, Evaluation, and Observability: execute all test cases; provide evaluation metrics for each test case; provide traces and document citations for all test cases; provide observations based on the outputs received for each test case; and compute aggregate metrics combining all test cases. Metrics to compute are Task Completion Rate, Escalation Accuracy, Tool Call Accuracy, and Reasoning Trajectory Coherence.
+Points
+17
+Criteria
+Conclusions and Business Recommendations: provide key takeaways for the business.
+Points
+4
+Criteria
+Presentation/Notebook - Overall Quality: demonstrate good structure and flow, and either crispness and visual appeal with conclusions and business recommendations, or well-commented code with conclusions and business recommendations.
+Points
+8
